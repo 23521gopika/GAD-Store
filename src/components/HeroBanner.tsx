@@ -51,7 +51,7 @@ const HeroBanner = ({ activeDepartment, onDepartmentChange }: HeroBannerProps) =
   return (
     <div className="relative overflow-hidden">
       {/* Slideshow Container */}
-      <div className="relative h-96 overflow-hidden rounded-2xl mx-4 mt-4 mb-8">
+      <div className="relative h-56 sm:h-72 md:h-96 overflow-hidden rounded-xl sm:rounded-2xl mx-3 sm:mx-4 mt-3 sm:mt-4 mb-6 sm:mb-8">
         {/* Slides */}
         {images.map((image, index) => (
           <div
@@ -73,27 +73,27 @@ const HeroBanner = ({ activeDepartment, onDepartmentChange }: HeroBannerProps) =
         {/* Navigation Buttons */}
         <button
           onClick={handlePrevSlide}
-          className="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-white/80 hover:bg-white p-2 rounded-full transition-all"
+          className="hidden sm:block absolute left-3 md:left-4 top-1/2 -translate-y-1/2 z-20 bg-white/80 hover:bg-white p-1.5 md:p-2 rounded-full transition-all"
           aria-label="Previous slide"
         >
-          <ChevronLeft className="w-6 h-6 text-black" />
+          <ChevronLeft className="w-5 h-5 md:w-6 md:h-6 text-black" />
         </button>
         <button
           onClick={handleNextSlide}
-          className="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-white/80 hover:bg-white p-2 rounded-full transition-all"
+          className="hidden sm:block absolute right-3 md:right-4 top-1/2 -translate-y-1/2 z-20 bg-white/80 hover:bg-white p-1.5 md:p-2 rounded-full transition-all"
           aria-label="Next slide"
         >
-          <ChevronRight className="w-6 h-6 text-black" />
+          <ChevronRight className="w-5 h-5 md:w-6 md:h-6 text-black" />
         </button>
 
         {/* Slide Indicators */}
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+        <div className="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-1.5 sm:gap-2">
           {images.map((_, index) => (
             <button
               key={index}
               onClick={() => setCurrentSlide(index)}
-              className={`w-3 h-3 rounded-full transition-all ${
-                index === currentSlide ? 'bg-white w-8' : 'bg-white/60'
+              className={`h-2.5 sm:h-3 rounded-full transition-all ${
+                index === currentSlide ? 'bg-white w-7 sm:w-8' : 'bg-white/60 w-2.5 sm:w-3'
               }`}
               aria-label={`Go to slide ${index + 1}`}
             />
@@ -102,17 +102,17 @@ const HeroBanner = ({ activeDepartment, onDepartmentChange }: HeroBannerProps) =
 
         {/* Content Overlay */}
         <div className="absolute inset-0 flex items-center justify-center z-10">
-          <div className="text-center">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-white drop-shadow-lg mb-4">
+          <div className="text-center px-4 max-w-xl mx-auto">
+            <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-white drop-shadow-lg mb-2 sm:mb-4 leading-tight">
               {activeDepartment === 'girls' ? '👧 Girls Collection' : '🧒 Kids Collection'}
             </h2>
-            <p className="text-white/90 drop-shadow-md">Explore amazing products</p>
+            <p className="text-sm sm:text-base text-white/90 drop-shadow-md">Explore amazing products</p>
           </div>
         </div>
       </div>
 
       {/* Gradient Background */}
-      <div className="gradient-hero py-14 px-4">
+      <div className="gradient-hero py-10 sm:py-14 px-4">
         {/* Floating Decorations */}
         <div className="absolute inset-0 pointer-events-none opacity-70">
           <div className="absolute -top-10 -left-10 w-40 h-40 rounded-full bg-white/10 blur-2xl" />
@@ -122,28 +122,28 @@ const HeroBanner = ({ activeDepartment, onDepartmentChange }: HeroBannerProps) =
 
         {/* Content */}
         <div className="relative z-10 text-center max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-black/10 backdrop-blur-sm rounded-full mb-4">
+          <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-black/10 backdrop-blur-sm rounded-full mb-4">
             <Sparkles className="w-4 h-4 text-teal-100" />
-            <span className="text-white text-sm font-medium">Seasonal Kids Collection</span>
+            <span className="text-white text-xs sm:text-sm font-medium">Seasonal Kids Collection</span>
           </div>
           
-          <h1 className="font-display text-4xl md:text-5xl font-bold text-white mb-3 drop-shadow-lg">
+          <h1 className="font-display text-2xl sm:text-4xl md:text-5xl font-bold text-white mb-3 drop-shadow-lg leading-tight">
             Playful Styles for Everyday Adventures
           </h1>
           
-          <p className="text-white/90 text-lg mb-8">
+          <p className="text-white/90 text-sm sm:text-lg mb-7 sm:mb-8">
             Curated looks, toys, and gifts that keep little ones smiling all day long.
           </p>
 
           {/* Category Buttons */}
           <div className="mb-6">
-            <h3 className="text-white font-semibold mb-4">Browse by Category:</h3>
+            <h3 className="text-white font-semibold mb-4 text-sm sm:text-base">Browse by Category:</h3>
             <div className="flex flex-wrap gap-3 justify-center">
               {categories.map((category) => (
                 <button
                   key={category.id}
                   onClick={() => setSelectedCategory(category.id)}
-                  className={`px-4 py-2 rounded-full font-semibold text-sm transition-all transform hover:scale-105 ${
+                  className={`px-3 sm:px-4 py-2 rounded-full font-semibold text-xs sm:text-sm whitespace-nowrap transition-all transform hover:scale-105 ${
                     selectedCategory === category.id
                       ? 'bg-white text-primary shadow-lg'
                       : 'bg-white/20 text-white hover:bg-white/30 backdrop-blur-sm'
@@ -157,10 +157,10 @@ const HeroBanner = ({ activeDepartment, onDepartmentChange }: HeroBannerProps) =
           </div>
 
           {/* Department Toggle */}
-          <div className="inline-flex p-1.5 bg-white/20 backdrop-blur-sm rounded-full">
+          <div className="inline-flex w-full max-w-xs sm:max-w-none sm:w-auto p-1.5 bg-white/20 backdrop-blur-sm rounded-full">
             <button
               onClick={() => onDepartmentChange('girls')}
-              className={`px-6 py-2.5 rounded-full font-bold text-sm transition-all flex items-center gap-2 ${
+              className={`flex-1 sm:flex-none justify-center px-3 sm:px-6 py-2 sm:py-2.5 rounded-full font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5 sm:gap-2 ${
                 activeDepartment === 'girls'
                   ? 'bg-white text-primary shadow-soft'
                   : 'text-white hover:bg-white/10'
@@ -171,7 +171,7 @@ const HeroBanner = ({ activeDepartment, onDepartmentChange }: HeroBannerProps) =
             </button>
             <button
               onClick={() => onDepartmentChange('kids')}
-              className={`px-6 py-2.5 rounded-full font-bold text-sm transition-all flex items-center gap-2 ${
+              className={`flex-1 sm:flex-none justify-center px-3 sm:px-6 py-2 sm:py-2.5 rounded-full font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5 sm:gap-2 ${
                 activeDepartment === 'kids'
                   ? 'bg-white text-secondary shadow-soft'
                   : 'text-white hover:bg-white/10'

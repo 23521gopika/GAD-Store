@@ -123,10 +123,10 @@ const Index = () => {
       />
 
       {/* Main Content */}
-      <main className="container mx-auto px-4 py-8">
+      <main className="container mx-auto px-3 sm:px-4 py-6 sm:py-8">
         {/* Category Section */}
         <section className="mb-8">
-          <h2 className="font-display font-bold text-2xl text-center mb-6">
+          <h2 className="font-display font-bold text-xl sm:text-2xl text-center mb-6">
             {activeDepartment === 'girls' ? '👧 Girls Collection' : '🧒 Kids Collection'}
           </h2>
           <CategoryTabs
@@ -139,8 +139,8 @@ const Index = () => {
 
         {/* Products Grid */}
         <section ref={productsRef} className="scroll-mt-4">
-          <div className="flex items-center justify-between mb-6">
-            <h3 className="font-display font-bold text-xl text-foreground">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-2">
+            <h3 className="font-display font-bold text-lg sm:text-xl text-foreground">
               {activeCategory
                 ? currentCategories.find((c) => c.id === activeCategory)?.label || 'Products'
                 : 'All Products'}

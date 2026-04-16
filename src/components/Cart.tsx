@@ -169,7 +169,7 @@ const Cart = ({
                 className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
               />
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <input
                   name="city"
                   value={form.city}

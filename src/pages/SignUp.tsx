@@ -92,7 +92,7 @@ const SignUp = () => {
         </button>
 
         {/* Sign up card */}
-        <div className="bg-card dark:bg-gray-900 rounded-2xl shadow-card dark:shadow-white/5 p-8 border border-border dark:border-gray-800">
+        <div className="bg-card dark:bg-gray-900 rounded-2xl shadow-card dark:shadow-white/5 p-5 sm:p-8 border border-border dark:border-gray-800">
           {/* Logo */}
           <div className="flex justify-center mb-6">
             <div className="w-16 h-16 rounded-full overflow-hidden bg-white shadow-soft border-2 border-primary/20">
@@ -106,7 +106,7 @@ const SignUp = () => {
 
           {/* Header */}
           <div className="text-center mb-8">
-            <h1 className="font-display font-bold text-3xl text-foreground dark:text-white mb-2">
+            <h1 className="font-display font-bold text-2xl sm:text-3xl text-foreground dark:text-white mb-2">
               Create Account
             </h1>
             <p className="text-muted-foreground dark:text-gray-400">
