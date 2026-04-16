@@ -98,7 +98,7 @@ const SignUp = () => {
             <div className="w-16 h-16 rounded-full overflow-hidden bg-white shadow-soft border-2 border-primary/20">
               <img 
                 src="https://img.freepik.com/premium-photo/portrait-cute-little-krishna-cartoon-character_633982-473.jpg" 
-                alt="Gopika Store Logo"
+                alt="GAD Store Logo"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -110,7 +110,7 @@ const SignUp = () => {
               Create Account
             </h1>
             <p className="text-muted-foreground dark:text-gray-400">
-              Join Gopika Store today
+              Join GAD Store today
             </p>
           </div>
 

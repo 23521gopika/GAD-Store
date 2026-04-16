@@ -105,6 +105,12 @@ const Index = () => {
   // Calculate cart count
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
+  // Handle successful checkout
+  const handleCheckoutSuccess = () => {
+    setCartItems([]);
+    setIsCartOpen(false);
+  };
+
   return (
     <div className="min-h-screen bg-background playful-background">
       {/* Header */}
@@ -173,7 +179,7 @@ const Index = () => {
         <div className="container mx-auto px-4 text-center">
           <div className="flex items-center justify-center gap-2 mb-3">
             <span className="text-2xl">✨</span>
-            <span className="font-display font-bold text-xl">Gopika Store</span>
+            <span className="font-display font-bold text-xl">GAD Store</span>
             <span className="text-2xl">✨</span>
           </div>
           <p className="text-muted-foreground text-sm">
@@ -189,6 +195,7 @@ const Index = () => {
         items={cartItems}
         onUpdateQuantity={handleUpdateQuantity}
         onRemoveItem={handleRemoveItem}
+        onCheckoutSuccess={handleCheckoutSuccess}
       />
     </div>
   );

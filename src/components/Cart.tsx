@@ -1,4 +1,5 @@
 import { X, Plus, Minus, ShoppingBag, Trash2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 
 // Cart Component
@@ -18,12 +19,80 @@ interface CartProps {
   items: CartItem[];
   onUpdateQuantity: (id: number, quantity: number) => void;
   onRemoveItem: (id: number) => void;
+  onCheckoutSuccess: () => void;
 }
 
-const Cart = ({ isOpen, onClose, items, onUpdateQuantity, onRemoveItem }: CartProps) => {
+const Cart = ({
+  isOpen,
+  onClose,
+  items,
+  onUpdateQuantity,
+  onRemoveItem,
+  onCheckoutSuccess,
+}: CartProps) => {
+  const [isCheckout, setIsCheckout] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState<'cod' | 'upi'>('cod');
+  const [form, setForm] = useState({
+    fullName: '',
+    phone: '',
+    addressLine1: '',
+    addressLine2: '',
+    city: '',
+    state: '',
+    pincode: '',
+    upiId: '',
+  });
+
+  useEffect(() => {
+    if (!isOpen) {
+      setIsCheckout(false);
+    }
+  }, [isOpen]);
+
   // Calculate total
   const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const validateCheckout = () => {
+    if (!form.fullName.trim()) return 'Please enter full name';
+    if (!form.phone.trim()) return 'Please enter phone number';
+    if (!form.addressLine1.trim()) return 'Please enter address';
+    if (!form.city.trim()) return 'Please enter city';
+    if (!form.state.trim()) return 'Please enter state';
+    if (!form.pincode.trim()) return 'Please enter pincode';
+    if (paymentMethod === 'upi' && !form.upiId.trim()) return 'Please enter UPI ID';
+    return null;
+  };
+
+  const handlePlaceOrder = () => {
+    const validationError = validateCheckout();
+    if (validationError) {
+      window.alert(validationError);
+      return;
+    }
+
+    window.alert(
+      `Order placed successfully!\nPayment: ${paymentMethod === 'cod' ? 'Cash on Delivery' : 'UPI'}\nTotal: ₹${total}`
+    );
+    onCheckoutSuccess();
+    setIsCheckout(false);
+    setPaymentMethod('cod');
+    setForm({
+      fullName: '',
+      phone: '',
+      addressLine1: '',
+      addressLine2: '',
+      city: '',
+      state: '',
+      pincode: '',
+      upiId: '',
+    });
+  };
 
   if (!isOpen) return null;
 
@@ -65,6 +134,95 @@ const Cart = ({ isOpen, onClose, items, onUpdateQuantity, onRemoveItem }: CartPr
               <p className="text-sm text-muted-foreground mt-1">
                 Add some cute items! 🛍️
               </p>
+            </div>
+          ) : isCheckout ? (
+            <div className="space-y-4">
+              <h3 className="font-display font-bold text-lg">Checkout Details</h3>
+
+              <input
+                name="fullName"
+                value={form.fullName}
+                onChange={handleInputChange}
+                placeholder="Full Name"
+                className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+              />
+              <input
+                name="phone"
+                value={form.phone}
+                onChange={handleInputChange}
+                placeholder="Phone Number"
+                className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+              />
+              <textarea
+                name="addressLine1"
+                value={form.addressLine1}
+                onChange={handleInputChange}
+                placeholder="Address Line 1"
+                rows={2}
+                className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+              />
+              <input
+                name="addressLine2"
+                value={form.addressLine2}
+                onChange={handleInputChange}
+                placeholder="Address Line 2 (Optional)"
+                className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+              />
+
+              <div className="grid grid-cols-2 gap-3">
+                <input
+                  name="city"
+                  value={form.city}
+                  onChange={handleInputChange}
+                  placeholder="City"
+                  className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+                />
+                <input
+                  name="state"
+                  value={form.state}
+                  onChange={handleInputChange}
+                  placeholder="State"
+                  className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+                />
+              </div>
+
+              <input
+                name="pincode"
+                value={form.pincode}
+                onChange={handleInputChange}
+                placeholder="Pincode"
+                className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+              />
+
+              <div className="rounded-xl border border-border p-3">
+                <p className="mb-2 font-semibold">Payment Method</p>
+                <label className="flex items-center gap-2 text-sm">
+                  <input
+                    type="radio"
+                    checked={paymentMethod === 'cod'}
+                    onChange={() => setPaymentMethod('cod')}
+                  />
+                  Cash on Delivery (COD)
+                </label>
+                <label className="mt-2 flex items-center gap-2 text-sm">
+                  <input
+                    type="radio"
+                    checked={paymentMethod === 'upi'}
+                    onChange={() => setPaymentMethod('upi')}
+                  />
+                  UPI
+                </label>
+
+                {paymentMethod === 'upi' && (
+                  <input
+                    name="upiId"
+                    value={form.upiId}
+                    onChange={handleInputChange}
+                    placeholder="Enter UPI ID (example@upi)"
+                    className="mt-3 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+                  />
+                )}
+              </div>
             </div>
           ) : (
             <div className="space-y-4">
@@ -134,9 +292,30 @@ const Cart = ({ isOpen, onClose, items, onUpdateQuantity, onRemoveItem }: CartPr
               <span className="text-muted-foreground">Total</span>
               <span className="text-2xl font-bold text-primary">₹{total}</span>
             </div>
-            <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold rounded-xl py-6 text-lg">
-              Checkout 🎉
-            </Button>
+            {isCheckout ? (
+              <div className="flex gap-2">
+                <Button
+                  variant="outline"
+                  className="w-1/2"
+                  onClick={() => setIsCheckout(false)}
+                >
+                  Back
+                </Button>
+                <Button
+                  className="w-1/2 bg-primary hover:bg-primary/90 text-primary-foreground font-bold"
+                  onClick={handlePlaceOrder}
+                >
+                  Place Order
+                </Button>
+              </div>
+            ) : (
+              <Button
+                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold rounded-xl py-6 text-lg"
+                onClick={() => setIsCheckout(true)}
+              >
+                Checkout 🎉
+              </Button>
+            )}
           </div>
         )}
       </div>

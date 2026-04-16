@@ -169,7 +169,7 @@
     },
     {
       "id": 14,
-      "name": "Giant Unicorn Plush",
+      "name": "Football",
       "department": "girls",
       "category": "softToys",
       "price": 899,
@@ -205,6 +205,30 @@
         "https://m.media-amazon.com/images/I/71CdyOO6z9L._AC_UF1000,1000_QL80_.jpg"
       ],
       "description": "Pack of 5 cute bow headbands"
+    },
+    {
+      "id": 17,
+      "name": "Puppy",
+      "department": "kids",
+      "category": "toys",
+      "price": 500,
+      "colors": ["yellow", "white", "red"],
+      "images": [
+        "/image.png"
+      ],
+      "description": "Fluffy puppy soft toy for cuddles and play time"
+    },
+    {
+      "id": 18,
+      "name": "Puppy",
+      "department": "girls",
+      "category": "softToys",
+      "price": 500,
+      "colors": ["yellow", "white", "red"],
+      "images": [
+        "/image.png"
+      ],
+      "description": "Fluffy puppy soft toy for cuddles and play time"
     }
   ]
 }

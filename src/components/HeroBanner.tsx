@@ -17,14 +17,15 @@ const HeroBanner = ({ activeDepartment, onDepartmentChange }: HeroBannerProps) =
   // Slideshow images for different departments
   const slideShowImages = {
     girls: [
+      "https://isadoralife.com/cdn/shop/files/sale_banners_cf9b014b-75e0-4f06-b23f-13da70f63e8b.png?v=1775554713&width=1680",
       "https://static.vecteezy.com/system/resources/previews/002/006/605/non_2x/paper-art-shopping-online-on-smartphone-and-new-buy-sale-promotion-pink-backgroud-for-banner-market-ecommerce-free-vector.jpg?odnHeight=117&odnWidth=117&odnBg=FFFFFF",
       "https://img.freepik.com/free-photo/young-asian-woman-sunglasses-going-shopping-holding-bags-from-malls-stores-smiling-standi_1258-156864.jpg?semt=ais_hybrid&w=740&q=80",
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRFmIJr1WgOFGHsm-L3mnsP1xc_NZoxiwmQw&s",
     ],
     kids: [
-      "https://static.vecteezy.com/system/resources/previews/002/006/605/non_2x/paper-art-shopping-online-on-smartphone-and-new-buy-sale-promotion-pink-backgroud-for-banner-market-ecommerce-free-vector.jpg?odnHeight=117&odnWidth=117&odnBg=FFFFFF",
-      "https://img.freepik.com/free-photo/young-asian-woman-sunglasses-going-shopping-holding-bags-from-malls-stores-smiling-standi_1258-156864.jpg?semt=ais_hybrid&w=740&q=80",
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRFmIJr1WgOFGHsm-L3mnsP1xc_NZoxiwmQw&s",
+      "https://isadoralife.com/cdn/shop/files/sale_banners_cf9b014b-75e0-4f06-b23f-13da70f63e8b.png?v=1775554713&width=1680",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxiB1sZt70FoRN1tZWl5ovl58itXVcDENxQQ&s",
+      "https://img.freepik.com/premium-psd/children-s-day-banner-3d-render-marketing-campaign-brazil-portuguese_364106-570.jpg",
+      "https://s3.envato.com/files/488142350/Preview%20-%20Toys%20Time.__large_preview.png",
     ],
   };
 
